@@ -1,4 +1,4 @@
-package com.aegis.api.network
+package dev.sword_saprks.aegis-api.network;
 
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
