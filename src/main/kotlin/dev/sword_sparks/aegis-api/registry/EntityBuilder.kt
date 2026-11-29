@@ -1,4 +1,4 @@
-package dev.sword_sparks.aegis-api.registry
+package dev.sword_sparks.dimiourgos.registry
 
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
