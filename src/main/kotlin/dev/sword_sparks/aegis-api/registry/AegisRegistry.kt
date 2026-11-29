@@ -1,17 +1,13 @@
 package dev.sword_sparks.aegis-api.registry;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.core.particles.ParticleType;
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.entity.EntityType
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.core.particles.ParticleType
 
-/**
- * Declarative, Fragmentum-style registry. Everything is expressed as a
- * builder lambda — no static initializer noise.
- */
+/** Declarative registry — everything expressed as builder lambdas. */
 class AegisRegistry(val modId: String) {
 
     internal val entities = mutableMapOf<String, EntityBuilder<*>>()
@@ -20,7 +16,7 @@ class AegisRegistry(val modId: String) {
     internal val blockEntities = mutableMapOf<String, BlockEntityBuilder>()
     internal val particles = mutableMapOf<String, ParticleBuilder>()
 
-    fun <T : net.minecraft.world.entity.Entity> entity(
+    inline fun <reified T : net.minecraft.world.entity.Entity> entity(
         name: String,
         configure: EntityBuilder<T>.() -> Unit
     ): EntityBuilder<T> {
@@ -72,7 +68,6 @@ class AegisRegistry(val modId: String) {
         particles.values.forEach { renderers.registerParticle(it.key, it.emissive) }
     }
 
-    /** Collect every registered object for DeferredRegister submission. */
     fun collectEntityTypes(): Map<ResourceLocation, EntityType<*>> =
         entities.mapValues { (_, b) -> b.build() }
 
